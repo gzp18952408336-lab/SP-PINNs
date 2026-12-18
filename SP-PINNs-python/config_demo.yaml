@@ -1,0 +1,95 @@
+data:
+  path: demo_channel.csv
+  max_rows: 1500
+  csv_chunk_rows: 50000
+  seed: 2026
+  dimension: 3
+  case_column: null
+  boundary_column: null
+  pair_column: null
+  column_map: {}
+  parameter_columns: []
+  observations_ratio: 0.083
+  split_mode: points
+  concentration: false
+  evaluate_fraction: 1.0
+geometry:
+  sdf_mode: auto
+  channel_axis: x
+  allow_box_fallback: false
+  kmax_shell: 0
+  delta_bl_multiplier: 1.0
+  cheb_buffer_C: 1.0
+  grid_bins:
+  - 3
+  - 1
+  - 1
+  min_block_points: 80
+  max_quadrature_points: 160
+  partition: cartesian
+  mask_sigma_multiplier: 2.0
+  require_reliable_sdf_frame: true
+spectral:
+  cheb_order: 2
+  fourier_order: 1
+  projection_ridge: 1.0e-07
+  quadrature_oversampling: 2.0
+  adaptive_truncation: true
+  modal_tail_tolerance: 0.005
+  min_retained_modes: 8
+  pilot_data_steps: 10
+  ema_decay: 0.95
+  adaptive_gamma: 0.5
+  spectral_weight_clip:
+  - 0.2
+  - 5.0
+  sobolev_gamma: 1.0
+  require_quadrature_weights: false
+physics:
+  rho: 1000.0
+  mu: 0.001
+  length_ref: null
+  velocity_ref: null
+  pressure_ref: null
+  outlet_pressure: null
+  inlet_velocity: null
+  scalar_diffusivity: null
+  learn_eddy_viscosity: true
+  eddy_viscosity_scale: 0.01
+  penalization_eta: 0.02
+  penalization_strength: 1.0
+  viscosity_regularization_weight: null
+  material_parameters_verified: false
+  periodic_fields:
+  - velocity
+  periodic_pressure_jump: 0.0
+  scalar_dirichlet: {}
+  scalar_neumann_flux: {}
+network:
+  width: 20
+  depth: 2
+  activation: tanh
+train:
+  epochs: 20
+  learning_rate: 0.0005
+  data_batch_size: 512
+  bc_batch_size: 512
+  data_weight: 10.0
+  physics_weight: 1.0
+  regularization_weight: 0.001
+  boundary_weight: 2.0
+  gradient_clip: 1.0
+  print_every: 1
+  device: auto
+  dtype: float32
+  output_dir: runs/demo
+  spectral_reduction: sum
+  block_reduction: sum
+  loss_tolerance: 0.005
+  checkpoint_every: 100
+  deterministic: true
+  require_physical_metadata: false
+diagnostics:
+  ntk_max_blocks: 2
+  ntk_max_modes_per_block: 8
+  interface_diagnostics: true
